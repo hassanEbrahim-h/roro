@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد يا رورو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0806;
+    --charcoal:#181310;
+    --gold:#cda43c;
+    --gold-light:#f5e2ac;
+    --gold-soft:#8a6d1e;
+    --gold-deep:#a97f1f;
+    --emerald:#0e3d30;
+    --emerald-light:#2f7a5e;
+    --cream:#f7ecd8;
+    --wine:#341019;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 120% 80% at 50% 0%, rgba(207,164,60,.06), transparent 60%),
+      radial-gradient(ellipse 100% 60% at 50% 100%, rgba(14,61,48,.10), transparent 65%),
+      var(--black);
+    color:var(--cream);
+    font-family:'Tajawal',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* Ambient gold particles */
+  #particles{
+    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+  }
+  .spark{
+    position:absolute;
+    width:3px; height:3px;
+    background:var(--gold-light);
+    border-radius:50%;
+    opacity:0;
+    box-shadow:0 0 6px 1px var(--gold);
+    animation:drift 8s ease-in infinite;
+  }
+  @keyframes drift{
+    0%{opacity:0; transform:translateY(0) translateX(0);}
+    10%{opacity:.9;}
+    90%{opacity:.4;}
+    100%{opacity:0; transform:translateY(-90vh) translateX(20px);}
+  }
+
+  section{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:6vh 6vw;
+    text-align:center;
+  }
+
+  /* HERO */
+  .hero{
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(207,164,60,0.14), transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(14,61,48,0.18), transparent 60%),
+      linear-gradient(180deg, var(--black), var(--charcoal));
+  }
+  .eyebrow{
+    font-size:.85rem;
+    letter-spacing:.35em;
+    color:var(--gold-soft);
+    margin-bottom:1.6rem;
+    text-transform:uppercase;
+  }
+  .flame-wrap{
+    width:14px; height:34px; margin:0 auto 1.8rem;
+    position:relative;
+  }
+  .flame{
+    width:100%; height:100%;
+    background:linear-gradient(180deg, var(--gold-light), var(--gold) 60%, var(--wine));
+    border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    filter:blur(.3px);
+    transform-origin:bottom center;
+    animation:flicker 2.4s ease-in-out infinite;
+    box-shadow:0 0 18px 4px rgba(240,216,140,0.55), 0 0 40px 10px rgba(201,162,39,0.25);
+  }
+  @keyframes flicker{
+    0%,100%{transform:scaleY(1) scaleX(1) rotate(0deg);}
+    25%{transform:scaleY(1.08) scaleX(.94) rotate(-2deg);}
+    50%{transform:scaleY(.92) scaleX(1.05) rotate(1deg);}
+    75%{transform:scaleY(1.05) scaleX(.97) rotate(2deg);}
+  }
+  h1.hero-title{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 9vw, 5.2rem);
+    line-height:1.25;
+    color:var(--gold-light);
+    text-shadow:0 0 30px rgba(201,162,39,.35);
+    letter-spacing:.01em;
+  }
+  .hero-title .accent{
+    display:block;
+    font-size:clamp(3.2rem, 12vw, 6.5rem);
+    margin-top:.3rem;
+    background:linear-gradient(100deg, var(--gold-soft) 20%, var(--gold-light) 40%, #fff6de 50%, var(--gold-light) 60%, var(--gold-soft) 80%);
+    background-size:250% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shimmer 4.5s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{background-position:0% center;}
+    100%{background-position:-250% center;}
+  }
+  .hero-sub{
+    margin-top:1.8rem;
+    font-size:clamp(1rem, 2.6vw, 1.25rem);
+    color:var(--cream);
+    opacity:.75;
+    max-width:32ch;
+    line-height:1.9;
+  }
+  .scroll-hint{
+    position:absolute;
+    bottom:2.4rem;
+    font-size:.75rem;
+    letter-spacing:.3em;
+    color:var(--gold-soft);
+    opacity:.7;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+  }
+
+  /* divider */
+  .divider{
+    width:120px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin:2.6rem auto;
+  }
+
+  /* MESSAGE SECTION */
+  .message{
+    background:
+      radial-gradient(ellipse at 15% 10%, rgba(14,61,48,.14), transparent 55%),
+      linear-gradient(180deg, var(--charcoal), var(--black));
+  }
+  .card{
+    max-width:640px;
+    border:1px solid rgba(207,164,60,.4);
+    padding:clamp(2rem, 6vw, 4rem);
+    position:relative;
+    background:linear-gradient(160deg, rgba(207,164,60,.05), rgba(14,61,48,.05));
+  }
+  .card::before, .card::after{
+    content:'';
+    position:absolute;
+    width:22px; height:22px;
+    border:1px solid var(--gold);
+  }
+  .card::before{ top:-1px; right:-1px; border-left:none; border-bottom:none; }
+  .card::after{ bottom:-1px; left:-1px; border-right:none; border-top:none; }
+  .card{ box-shadow:0 0 70px rgba(14,61,48,.15), 0 0 40px rgba(207,164,60,.06), inset 0 0 40px rgba(207,164,60,.03); }
+  .ornament{
+    font-size:1.4rem;
+    color:var(--gold-soft);
+    letter-spacing:1.2rem;
+    margin-bottom:1.2rem;
+    opacity:.8;
+  }
+  .card h2{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.8rem, 5vw, 2.6rem);
+    color:var(--gold-light);
+    margin-bottom:1.4rem;
+  }
+  .card p{
+    font-size:clamp(1rem, 2.4vw, 1.15rem);
+    line-height:2.1;
+    color:var(--cream);
+    opacity:.9;
+  }
+  .card p + p{ margin-top:1.1rem; }
+  .signature{
+    margin-top:2.2rem;
+    font-family:'Aref Ruqaa', serif;
+    font-size:1.3rem;
+    color:var(--gold);
+    opacity:.9;
+  }
+
+  /* WISHES - as a stamped seal list, not numbered steps */
+  .wishes{
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(207,164,60,.08), transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(14,61,48,.16), transparent 55%),
+      var(--black);
+  }
+  .wishes h2{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.8rem, 5vw, 2.4rem);
+    color:var(--gold-light);
+    margin-bottom:3rem;
+  }
+  .wish-grid{
+    display:grid;
+    gap:1.6rem;
+    max-width:720px;
+    width:100%;
+  }
+  .wish{
+    border-top:1px solid rgba(207,164,60,.28);
+    padding:1.4rem 0;
+    text-align:center;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .wish:hover{ transform:translateY(-2px); border-top-color:var(--emerald-light); }
+  .wish .seal{
+    font-family:'Aref Ruqaa', serif;
+    color:var(--gold);
+    font-size:1.5rem;
+    display:block;
+    margin-bottom:.5rem;
+  }
+  .wish p{ color:var(--cream); opacity:.85; line-height:1.8; font-size:1rem; }
+
+  /* SECRET / PRIVATE MESSAGE */
+  .secret{
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(207,164,60,.10), transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(14,61,48,.18), transparent 55%),
+      linear-gradient(180deg, var(--black), var(--charcoal));
+  }
+  .lock-icon{
+    width:46px; height:46px;
+    margin:0 auto 1.6rem;
+    position:relative;
+  }
+  .lock-icon .body{
+    position:absolute; bottom:0; left:0; right:0;
+    height:26px;
+    background:linear-gradient(180deg, var(--gold-light), var(--gold));
+    border-radius:5px;
+    box-shadow:0 0 16px rgba(201,162,39,.4);
+  }
+  .lock-icon .shackle{
+    position:absolute;
+    top:0; left:50%; transform:translateX(-50%);
+    width:24px; height:24px;
+    border:4px solid var(--gold);
+    border-bottom:none;
+    border-radius:14px 14px 0 0;
+  }
+  .secret h2{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.6rem, 4.6vw, 2.2rem);
+    color:var(--gold-light);
+    margin-bottom:.6rem;
+  }
+  .secret .hint{
+    font-size:.9rem;
+    color:var(--cream);
+    opacity:.55;
+    margin-bottom:2rem;
+  }
+  .lock-form{
+    display:flex;
+    gap:.7rem;
+    max-width:320px;
+    width:100%;
+  }
+  .lock-form input{
+    flex:1;
+    background:transparent;
+    border:1px solid rgba(201,162,39,.5);
+    color:var(--cream);
+    padding:.85rem 1rem;
+    font-family:'Tajawal',sans-serif;
+    font-size:1rem;
+    text-align:center;
+    letter-spacing:.15em;
+    border-radius:2px;
+  }
+  .lock-form input:focus{ outline:none; border-color:var(--gold-light); box-shadow:0 0 12px rgba(14,61,48,.35); }
+  .lock-form button{
+    background:linear-gradient(160deg, var(--gold-light), var(--gold));
+    color:var(--black);
+    border:none;
+    padding:.85rem 1.4rem;
+    font-family:'Tajawal',sans-serif;
+    font-weight:700;
+    cursor:pointer;
+    border-radius:2px;
+    transition:filter .25s ease, transform .25s ease;
+  }
+  .lock-form button:hover{ filter:brightness(1.12); transform:translateY(-1px); }
+  .lock-error{
+    margin-top:.9rem;
+    font-size:.85rem;
+    color:#d98c8c;
+    min-height:1.2em;
+  }
+  .secret-message{
+    display:none;
+    max-width:600px;
+    animation:reveal .9s ease forwards;
+  }
+  .secret-message.visible{ display:block; }
+  @keyframes reveal{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .secret-message p{
+    font-size:clamp(1rem, 2.4vw, 1.15rem);
+    line-height:2.15;
+    color:var(--cream);
+    opacity:.92;
+  }
+  .secret-message p + p{ margin-top:1.1rem; }
+  .secret-message .signature{
+    margin-top:2rem;
+    display:block;
+  }
+
+  /* VIDEO SECTION */
+  .video-section{
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(207,164,60,.10), transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(14,61,48,.14), transparent 60%),
+      var(--black);
+  }
+  .video-section h2{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.7rem, 5vw, 2.3rem);
+    color:var(--gold-light);
+    margin-bottom:2rem;
+  }
+  .video-frame{
+    position:relative;
+    max-width:340px;
+    width:100%;
+    padding:14px;
+    border:1px solid rgba(207,164,60,.45);
+    background:linear-gradient(160deg, rgba(207,164,60,.06), rgba(14,61,48,.06));
+    box-shadow:0 0 60px rgba(207,164,60,.1), 0 0 40px rgba(14,61,48,.12);
+  }
+  .video-frame::before, .video-frame::after{
+    content:'';
+    position:absolute;
+    width:20px; height:20px;
+    border:1px solid var(--gold);
+  }
+  .video-frame::before{ top:-1px; right:-1px; border-left:none; border-bottom:none; }
+  .video-frame::after{ bottom:-1px; left:-1px; border-right:none; border-top:none; }
+  .video-frame video{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:2px;
+  }
+
+  /* CLOSING */
+  .closing{
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(14,61,48,.16), transparent 55%),
+      linear-gradient(180deg, var(--black), var(--wine) 180%);
+  }
+  .closing h2{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(2.2rem, 7vw, 3.6rem);
+    color:var(--gold-light);
+    text-shadow:0 0 30px rgba(201,162,39,.3);
+    line-height:1.5;
+  }
+  .closing .name{
+    color:var(--gold);
+    font-size:clamp(2.6rem, 8vw, 4.2rem);
+    display:block;
+    margin-top:.6rem;
+  }
+  .stamp{
+    margin-top:2.4rem;
+    width:74px; height:74px;
+    border:2px solid var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Aref Ruqaa', serif;
+    color:var(--gold);
+    font-size:1.6rem;
+    opacity:.9;
+    background:radial-gradient(circle, rgba(14,61,48,.25), transparent 70%);
+    box-shadow:0 0 24px rgba(207,164,60,.3) inset, 0 0 30px rgba(14,61,48,.25);
+  }
+  footer{
+    padding:2rem;
+    text-align:center;
+    font-size:.75rem;
+    color:var(--gold-soft);
+    opacity:.6;
+    letter-spacing:.15em;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-light);
+    outline-offset:3px;
+  }
+
+  /* COUNTDOWN LOCK OVERLAY */
+  body.locked{ overflow:hidden; height:100vh; }
+  #countdownOverlay{
+    position:fixed; inset:0; z-index:999;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:6vh 6vw;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(207,164,60,0.12), transparent 55%),
+      radial-gradient(ellipse at 50% 90%, rgba(14,61,48,0.16), transparent 60%),
+      var(--black);
+    transition:opacity .9s ease;
+  }
+  #countdownOverlay.hidden{ opacity:0; pointer-events:none; }
+  .cd-eyebrow{
+    font-size:.8rem;
+    letter-spacing:.3em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+    margin-bottom:1.4rem;
+  }
+  .cd-title{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.6rem, 5.5vw, 2.6rem);
+    color:var(--gold-light);
+    line-height:1.5;
+    margin-bottom:2.4rem;
+    max-width:24ch;
+  }
+  .cd-grid{
+    display:flex;
+    gap:clamp(.8rem, 3vw, 1.8rem);
+  }
+  .cd-unit{
+    display:flex; flex-direction:column; align-items:center;
+    min-width:64px;
+  }
+  .cd-num{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.8rem, 6vw, 2.8rem);
+    color:var(--gold);
+    border:1px solid rgba(207,164,60,.4);
+    padding:.6rem .3rem;
+    width:100%;
+    background:linear-gradient(160deg, rgba(207,164,60,.06), rgba(14,61,48,.06));
+  }
+  .cd-label{
+    font-size:.7rem;
+    letter-spacing:.1em;
+    color:var(--cream);
+    opacity:.6;
+    margin-top:.5rem;
+  }
+  .cd-note{
+    margin-top:2.6rem;
+    font-size:.85rem;
+    color:var(--cream);
+    opacity:.5;
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="countdownOverlay">
+  <div class="cd-eyebrow">مقفولة لحد ميعادها</div>
+  <div class="flame-wrap" style="margin-bottom:1.6rem;"><div class="flame"></div></div>
+  <h1 class="cd-title">الهدية دي هتتفتح يوم ١٦ الساعة ١٢ بالليل بالظبط 🎂</h1>
+  <div class="cd-grid">
+    <div class="cd-unit"><div class="cd-num" id="cdDays">--</div><div class="cd-label">يوم</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cdHours">--</div><div class="cd-label">ساعة</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-label">دقيقة</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-label">ثانية</div></div>
+  </div>
+  <div class="cd-note">استحملي شوية… فيه حاجة حلوة بتستناكي 🤍</div>
+</div>
+
+<div id="particles"></div>
+
+<section class="hero">
+  <div class="eyebrow">دعوة خاصّة</div>
+  <div class="flame-wrap"><div class="flame"></div></div>
+  <h1 class="hero-title">كل سنة وانتِ طيبة
+    <span class="accent">يا قلبي</span>
+  </h1>
+  <p class="hero-sub">اليوم مش يوم عادي… اليوم يوم اللي بتنوّر حياة كل اللي حواليها 🤍</p>
+  <div class="scroll-hint">انزلي تحت ↓</div>
+</section>
+
+<section class="message">
+  <div class="card">
+    <div class="ornament">✦ ✦ ✦</div>
+    <h2>يا قلبي يا رورو</h2>
+    <p>عيد ميلادك مش مجرد رقم بيزيد… ده يوم بنحتفل فيه بيكي انتِ. بضحكتك اللي بتفرّح، وقلبك اللي مبيعرفش غير الطيبة، وبوجودك اللي بيخلي أي حاجة حواليكي أحلى.</p>
+    <p>ربنا يخليكي لينا، ويحقق كل اللي في قلبك، ويكتبلك سنة مليانة فرح ونجاح وحب زي ما انتِ بالظبط.</p>
+    <div class="signature">— بكل حب، صاحبك</div>
+  </div>
+</section>
+
+<section class="wishes">
+  <h2>أمنياتنا ليكي</h2>
+  <div class="wish-grid">
+    <div class="wish">
+      <span class="seal">✦</span>
+      <p>ضحكة متفارقكيش، وقلب دايمًا مطمّن.</p>
+    </div>
+    <div class="wish">
+      <span class="seal">✦</span>
+      <p>كل حلم بتحلمي بيه يتحقق قدامك بعينك.</p>
+    </div>
+    <div class="wish">
+      <span class="seal">✦</span>
+      <p>ناس حواليكي بتحبك زي ما انتِ بتحبيهم بالظبط.</p>
+    </div>
+    <div class="wish">
+      <span class="seal">✦</span>
+      <p>سنة جديدة أجمل من اللي فاتت، وفيها كل خير.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secret">
+  <div class="lock-icon"><div class="shackle"></div><div class="body"></div></div>
+  <h2>رسالة خاصة ليكي بس</h2>
+  <p class="hint">فيه كلام معملتش نفسي أقوله قدام حد… اكتبي الباسورد عشان تقريه</p>
+
+  <form class="lock-form" id="lockForm" autocomplete="off">
+    <input type="password" id="lockInput" placeholder="الباسورد" aria-label="الباسورد">
+    <button type="submit">افتحي</button>
+  </form>
+  <div class="lock-error" id="lockError"></div>
+
+  <div class="secret-message" id="secretMessage">
+    <div class="ornament">✦ ✦ ✦</div>
+    <p>يا قلبي يا رورو، فيه حاجات كتير بحس بيها ناحيتك ومش بتتقال كل يوم. انتِ مش مجرد صحبة، انتِ حد لو حد سألني "مين اللي واخدة نفسك مطمّن معاها" هقول اسمك على طول.</p>
+    <p>شكرًا انك بتسمعيني لما بتوه، وشكرًا انك بتفرحي بيا زي ما بتفرحي بنفسك، وشكرًا انك موجودة بجد مش بس بالكلام. مبسوط اني عرفتك، ومبسوط اكتر اني هفضل بجانبك في كل سنة جاية.</p>
+    <p>يارب سنتك الجديدة تجيبلك كل حاجة قلبك الطيب ده يستاهلها، وتفضلي زي ما انتِ… نور.</p>
+    <span class="signature">وحشتيني، وبحبك جدًا 🤍</span>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>كل سنة وانتِ طيبة<span class="name">يا روحي 🕯️</span></h2>
+  <div class="stamp">رو</div>
+</section>
+
+<footer>صُنعت بحب لأجلك</footer>
+
+<script>
+  // ambient gold particles
+  const container = document.getElementById('particles');
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!isReducedMotion){
+    const count = window.innerWidth < 600 ? 18 : 32;
+    for(let i=0;i<count;i++){
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.bottom = (Math.random()*20 - 10) + 'vh';
+      s.style.animationDelay = (Math.random()*8) + 's';
+      s.style.animationDuration = (6 + Math.random()*6) + 's';
+      const size = 2 + Math.random()*2;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      container.appendChild(s);
+    }
+  }
+
+  // password gate for the private message
+  const PASSWORD = 'roro';
+  const lockForm = document.getElementById('lockForm');
+  const lockInput = document.getElementById('lockInput');
+  const lockError = document.getElementById('lockError');
+  const secretMessage = document.getElementById('secretMessage');
+
+  lockForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const val = lockInput.value.trim().toLowerCase();
+    if(val === PASSWORD){
+      lockForm.style.display = 'none';
+      lockError.textContent = '';
+      secretMessage.classList.add('visible');
+      secretMessage.scrollIntoView({behavior:'smooth', block:'center'});
+    } else {
+      lockError.textContent = 'مش هي، جربي تاني 🤍';
+      lockInput.value = '';
+      lockInput.focus();
+    }
+  });
+
+  // countdown lock: page only unlocks on July 16, 2026 at 00:00 (local time)
+  (function(){
+    const target = new Date(2026, 6, 16, 0, 0, 0).getTime(); // month is 0-indexed: 6 = July
+    const overlay = document.getElementById('countdownOverlay');
+    const elDays = document.getElementById('cdDays');
+    const elHours = document.getElementById('cdHours');
+    const elMins = document.getElementById('cdMins');
+    const elSecs = document.getElementById('cdSecs');
+
+    function pad(n){ return String(n).padStart(2,'0'); }
+
+    function unlock(){
+      document.body.classList.remove('locked');
+      overlay.classList.add('hidden');
+    }
+
+    function tick(){
+      const now = Date.now();
+      const diff = target - now;
+      if(diff <= 0){
+        unlock();
+        clearInterval(timer);
+        return;
+      }
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const s = Math.floor((diff % (1000*60)) / 1000);
+      elDays.textContent = pad(d);
+      elHours.textContent = pad(h);
+      elMins.textContent = pad(m);
+      elSecs.textContent = pad(s);
+    }
+
+    if(Date.now() >= target){
+      unlock();
+    } else {
+      tick();
+      var timer = setInterval(tick, 1000);
+    }
+  })();
+</script>
+
+</body>
+</html>
